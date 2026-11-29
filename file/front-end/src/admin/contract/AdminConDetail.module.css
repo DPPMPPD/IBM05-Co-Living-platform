@@ -1,0 +1,54 @@
+/* AdminConDetail.module.css */
+/* p, ol 기본 바깥여백 없애기 (간격은 gap · padding으로만 조정) */
+.reset p, .reset ol {margin:0;}
+
+/* ======================= 제목 + 목록 / 승인 */
+
+.titleRow {display:flex; flex-flow:row nowrap; justify-content:space-between; align-items:flex-start; padding-bottom:7px;}
+
+.btnGroup {display:flex; flex-flow:row nowrap; gap:0 10px;}
+
+/* 목록 / 승인 버튼 (피그마: 80 x 36) */
+.listBtn {width:80px; height:36px; padding:0; border:none; background:#ccc; font-size:16px; line-height:1.0; color:#000; cursor:pointer;}
+
+/* 승인할 수 없는 상태(승인 처리 중이 아님) / 요청 중 */
+.listBtn:disabled {color:#888; cursor:default;}
+
+/* 서버 문구 · 승인 결과 (검정) */
+.message {font-size:15px; line-height:1.0; color:#000; padding-bottom:15px;}
+
+/* ======================= 요약 (회색 칸 5개, 피그마: 높이 150) */
+.summary {display:flex; flex-flow:row nowrap; align-items:center; height:150px; background:#C4C4C4;}
+
+.sumItem {flex:1; display:flex; flex-flow:column nowrap; gap:15px 0; padding:0 0 0 20px; border-left:1px solid #b5b5b5;}
+.sumItem:first-child {border-left:none;}
+
+.sumLabel {font-size:18px; line-height:1.0; color:#000;}
+.sumValue {font-size:30px; font-weight:600; line-height:1.0; color:#000;}
+.sumSmall {font-size:18px; line-height:1.0; color:#000;}
+
+/* ======================= 계약 정보 + 임차인 정보 (흰 상자 두 개, 피그마: 높이 220, 너비 765 / 나머지) */
+.boxRow {display:flex; flex-flow:row nowrap; gap:0 10px; margin-top:15px; height:220px;}
+
+.box {box-sizing:border-box; display:flex; flex-flow:column nowrap; gap:30px 0; background:#fff; padding:15px;}
+.contractBox {flex:none; width:765px;}
+.tenantBox {flex:1;}
+
+.boxTitle {font-size:18px; font-weight:600; line-height:1.0; color:#000;}
+
+.cols {display:flex; flex-flow:row nowrap;}
+.contractBox .col:first-child {flex:none; width:219px;}
+.col {display:flex; flex-flow:column nowrap; gap:15px 0;}
+
+/* 이름 / 값 한 줄 */
+.row {display:flex; flex-flow:row nowrap; font-size:16px; line-height:1.0;}
+.label {width:100px; flex-shrink:0; color:#000;}
+.value {color:#000;}
+
+/* ======================= 특약사항 (피그마: 탭 120 × 36, 내용 높이 154) */
+.termsWrap {display:flex; flex-flow:column nowrap; gap:10px 0; margin-top:15px;}
+
+.termsLabel {display:flex; justify-content:center; align-items:center; width:120px; height:36px; font-size:16px; font-weight:500; line-height:1.0; color:#000; background:#C4C4C4;}
+
+/* 줄 간격 24px, 번호는 글자 앞에 붙음 */
+.terms {box-sizing:border-box; height:154px; padding:5px 14px 0; background:#fff; list-style:decimal inside; font-size:16px; line-height:24px; color:#555;}

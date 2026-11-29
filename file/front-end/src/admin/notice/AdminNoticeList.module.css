@@ -1,0 +1,156 @@
+.titlewrap {
+    display:flex; flex-flow:row nowrap; width:100%; justify-content: space-between;
+    margin-bottom:20px; align-items: flex-start;
+}
+
+/*공지사항 전체 영역*/
+.noticeWrap {
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+    background: #fff;
+}
+
+/* 검색 */
+.noticeSearch {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 5px;
+}
+
+.noticeSearch input {
+    width: 300px;
+    height:32px;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    border: 1px solid #aaa;
+    background: #fff;
+    font-size: 14px;
+    outline: none;
+}
+
+.noticeSearch input:focus {
+    border-color: #aaa;
+}
+
+.noticeSearch button {
+    width:50px;
+    height: 32px;
+    padding: 8px 0;
+    background: #aaa;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    line-height: 1.0;
+}
+
+.noticeSearch button:hover {
+    background: #d5d5d5;
+}
+
+/*공지사항 표*/
+.noticeTable {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border: 1px solid #aaa;
+    font-size: 16px;
+    color: #000;
+    text-align: center;
+    line-height:1.0;
+}
+
+.noticeTable thead th {
+    background-color: #d3d3d3;
+    border: 1px solid #aaa;
+    font-weight: 500;
+    padding: 8px 0;
+}
+
+.noticeTable tbody td {
+    height: 23px;
+    padding: 8px 0;
+    border: 1px solid #d0d0d0;
+    background-color: #fff;
+    line-height: 1.0;
+}
+
+.noticeTable tbody tr:hover td {
+    background-color: #f6f4ff;
+}
+
+/* 열 너비 */
+.noticeTable th:nth-child(1) {
+    width: 100px;
+}
+
+.noticeTable th:nth-child(2) {
+    width: 100px;
+}
+
+.noticeTable th:nth-child(3) {
+    width:800px;
+}
+
+.noticeTable th:nth-child(6) {
+    width: 100px;
+}
+
+/* 체크박스 */
+.noticeTable input[type="checkbox"] {
+    width: 12px;
+    height: 12px;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+/* 제목 */
+.subject {
+    text-align: center;
+    cursor: pointer;
+}
+
+.subject:hover {
+    color: #368bd8;
+}
+
+/*하단 버튼 영역*/
+.bottomArea {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+}
+
+.bottomArea button {
+    padding: 5px 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* 글쓰기 버튼 */
+.writeBtn {
+    border: 1px solid #aaa;;
+    background: #d3d3d3;
+    color: #000;
+    height:32px;
+}
+
+.writeBtn:hover {
+    background: #aaa;
+}
+
+/* 선택 삭제 버튼 */
+.deleteBtn {
+    background: #aaa;
+    color: #fff;
+    height:32px;
+}
+
+.deleteBtn:hover {
+    background: #c45b5b;
+    color: #fff;
+}
+

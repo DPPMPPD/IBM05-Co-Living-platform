@@ -1,0 +1,58 @@
+.chat-footer{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    width: 385px;
+    height: auto;
+    margin-top: auto;
+
+    background-color: #ffffff;
+    border-radius: 0 0 26px 26px;
+    overflow: hidden;
+    flex-shrink: 0;
+
+    border-top: 1px solid #c9c9c9;
+}
+
+.chat-footer-item{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    min-width: 0;
+    padding: 10px 4px;
+
+    border: none;
+    background: transparent;
+
+    color: #9B8EC7;
+    font-size: 12px;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+/* 버튼 사이 구분선 */
+.chat-footer-item + .chat-footer-item{
+    border-left: 1px solid #c9c9c9;
+}
+
+/* 아이콘 */
+.chat-footer-item img {
+    width: 30px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Hover */
+.chat-footer-item:not(:disabled):hover{
+    background-color: #f1edf8;
+}
+
+/* 비회원 */
+.chat-footer-item:disabled{
+    opacity: 0.45;
+    cursor: not-allowed;
+}

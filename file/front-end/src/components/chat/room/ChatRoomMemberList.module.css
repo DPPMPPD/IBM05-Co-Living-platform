@@ -1,0 +1,260 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    background-color: #ffffff;
+}
+
+.memberList {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px 16px;
+    color: black;
+}
+
+.memberItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color 0.15s ease;
+    padding: 12px 0;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.memberItem:hover {
+    background-color: #f5f5f5;
+}
+
+.memberItem img{
+    margin-right: 60px;
+}
+
+.ownerBadge{
+    font-size: 11px;
+    color: #4979c5;
+    font-weight: 600;
+}
+
+.exitButton {
+    flex-shrink: 0;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-top: 1px solid #eeeeee;
+    background-color: #ffffff;
+    color: #e05252;
+    cursor: pointer;
+}
+
+.exitButton img{
+    margin-left: 5px;
+}
+
+.exitButton:hover {
+    background-color: #f8f8f8;
+}
+
+.ownerSelect {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 16px;
+    padding: 24px 18px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ownerSelectTitle {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: #333;
+}
+
+.ownerSelectMessage {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #777;
+}
+
+.ownerDropdown {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    color: #333;
+    outline: none;
+    cursor: pointer;
+}
+
+.ownerDropdown:focus {
+    border-color: #9f8bc8;
+}
+
+.ownerSelectActions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.ownerSelectActions button {
+    width: 100%;
+    min-height: 40px;
+    font-family: inherit;
+}
+
+/* 알림창 내부 팝업 배경 */
+.dialogBackdrop {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px 0 0 0;
+
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 100;
+}
+
+/* 팝업 본체 */
+.dialog {
+    width: 280px;
+    max-width: calc(100% - 32px);
+    padding: 24px 18px;
+
+    box-sizing: border-box;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+
+    text-align: center;
+}
+
+.dialogTitle {
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #222;
+}
+
+.dialogMessage {
+    margin: 0;
+    font-size: 13px;
+    white-space: pre-line;
+    line-height: 1.7;
+    color: #555;
+}
+
+.dialogActions {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.dialogCancelBtn,
+.dialogConfirmBtn {
+    flex: 1;
+    padding: 10px 0;
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dialogCancelBtn {
+    background: #eee;
+    color: #555;
+}
+
+.dialogConfirmBtn {
+    background: #9f8bc8;
+    color: #fff;
+}
+
+.dialogCancelBtn:hover {
+    background: #ddd;
+}
+
+.dialogConfirmBtn:hover {
+    background: #8d79b8;
+}
+
+.dialogCancelBtn:disabled,
+.dialogConfirmBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.contextMenu {
+    position: fixed;
+    z-index: 10002;
+    width: 140px;
+    box-sizing: border-box;
+    padding: 5px;
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.contextMenuItem {
+    width: 100%;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #dc3545;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.contextMenuItem:hover {
+    background-color: #ffe5e5;
+    color: #c82333;
+}
+
+.banWarning {
+    font-size: 12px;
+    color: #888;
+    line-height: 1.5;
+    text-align: center;
+    margin: 8px 0 16px;
+    word-break: keep-all;
+}
+
+.banError {
+    font-size: 12px;
+    color: #dc3545;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.dialogConfirmBtn.banConfirmBtn {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.dialogConfirmBtn.banConfirmBtn:hover:not(:disabled) {
+    background-color: #bb2d3b;
+}
+
+.banConfirmBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

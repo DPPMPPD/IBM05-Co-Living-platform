@@ -1,0 +1,329 @@
+
+.container {
+  width:100%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================
+   공지사항 목록 영역
+========================= */
+
+.noticeContainer {
+  width: 1200px;
+  margin: 120px auto;
+  flex: 1;
+}
+
+/* =========================
+   검색 영역
+========================= */
+
+.searchArea {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.searchArea select,
+.searchArea input {
+  height: 40px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  padding: 0 12px;
+  outline: none;
+  background: #fff;
+}
+
+.searchArea select {
+  width: 100px;
+}
+
+.searchArea input {
+  width: 300px;
+}
+
+.searchArea input:focus {
+  border-color: #9986c3;
+}
+
+.searchArea button {
+  width: 75px;
+  height: 40px;
+  border: none;
+  background: #9986c3;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.searchArea button:hover {
+  background: #8270ad;
+}
+
+/* =========================
+   공지사항 테이블
+========================= */
+
+.noticeTable {
+  width: 1200px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 15px;
+}
+
+.noticeTable th {
+  height: 58px;
+  border-top: 1px solid #aaa;
+  border-bottom: 1px solid #ddd;
+  font-weight: 600;
+  text-align: center;
+  background: #fafafa;
+}
+
+.noticeTable td {
+  height: 60px;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+  color: #333;
+}
+
+/* 번호 */
+.noticeTable th:nth-child(1),
+.noticeTable td:nth-child(1) {
+  width: 110px;
+}
+
+/* 공지 제목 */
+.noticeTable th:nth-child(2),
+.noticeTable td:nth-child(2) {
+  width: 660px;
+}
+
+/* 유형 */
+.noticeTable th:nth-child(3),
+.noticeTable td:nth-child(3) {
+  width: 165px;
+}
+
+/* 작성일 */
+.noticeTable th:nth-child(4),
+.noticeTable td:nth-child(4) {
+  width: 165px;
+}
+
+.noticeTable td:nth-child(2) {
+  text-align: left;
+  padding: 0 20px;
+}
+
+/* =========================
+   제목 버튼
+========================= */
+
+.titleCell {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.titleButton {
+  border: none;
+  background: none;
+  color: #222;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  max-width: 560px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.titleButton:hover {
+  color: #9986c3;
+  text-decoration: underline;
+}
+
+/* 읽음 표시 */
+.readBadge {
+  display: inline-block;
+  margin-left: 10px;
+  color: #9986c3;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+/* 공지사항 없을 때 */
+.empty {
+  height: 140px !important;
+  color: #999 !important;
+  text-align: center !important;
+  font-size: 15px;
+}
+
+/* =========================
+   페이지네이션
+========================= */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 40px;
+  margin-bottom: 65px;
+}
+
+.pagination button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: #eee;
+  color: #333;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pagination button:hover {
+  background: #bbb;
+}
+
+.pagination button.activePage {
+  background: #888;
+  color: #fff;
+}
+
+/* =========================
+   공지사항 상세 페이지
+========================= */
+
+.detailContainer {
+  width: 1200px;
+  margin: 80px auto;
+  background: #fff;
+  padding: 48px 50px 50px;
+  box-sizing: border-box;
+}
+
+.detail {
+  width: 1000px;
+  margin: 0 auto;
+  color: #222;
+}
+
+/* 제목 */
+.detailTitle {
+  font-size: 32px;
+  font-weight: 600;
+  margin: 0 0 13px;
+  line-height: 1.5;
+  color: #222;
+}
+
+/* 작성일 / 유형 */
+.detailMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  color: #aaa;
+  margin-bottom: 12px;
+}
+
+.metaDivider {
+  color: #ddd;
+}
+
+/* 구분선 */
+.detailLine {
+  width: 1000px;
+  height: 1px;
+  background: #d8d8d8;
+}
+
+/* 첨부파일 */
+.attachment {
+  display: flex;
+  justify-content: flex-end;
+  margin: 10px 0 22px;
+  font-size: 14px;
+  color: #888;
+}
+
+/* 본문 */
+.detailContent {
+  min-height: 300px;
+  padding: 15px 5px;
+  font-size: 20px;
+  line-height: 1.9;
+  color: #000;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 이전글 / 다음글 */
+.postNavigation {
+  width: 1200px;
+  margin-top: 35px;
+  border-top: 1px solid #d8d8d8;
+}
+
+.postNavItem {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  min-height: 48px;
+  padding: 0 8px;
+  border-bottom: 1px solid #d8d8d8;
+  font-size: 16px;
+  color: #000;
+}
+
+.postNavItem > span:first-child {
+  min-width: 65px;
+  font-weight: 500;
+  color: #000;
+}
+
+.postNavItem button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 16px;
+  color: #000;
+  cursor: pointer;
+}
+
+.postNavItem button:hover {
+  color: #9b8bc5;
+}
+
+/* 목록 버튼 */
+.detailButtonArea {
+  display: flex;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.detailButtonArea button {
+  min-width: 90px;
+  padding: 10px 20px;
+  border: 1px solid #aaa;
+  background: #fff;
+  color: #555;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.detailButtonArea button:hover {
+  border-color: #9b8bc5;
+  color: #9b8bc5;
+}

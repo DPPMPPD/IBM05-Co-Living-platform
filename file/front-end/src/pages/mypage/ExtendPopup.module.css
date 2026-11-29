@@ -1,0 +1,85 @@
+.backdrop {
+    position: fixed;
+    inset: 0;                         
+    background: rgba(0, 0, 0, 0.2);    
+    display: flex;
+    align-items: center;            
+    justify-content: center;
+    z-index: 1000;                
+}
+
+.popup {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px 50px;
+    width:650px;
+}
+
+.popup p {line-height:1.0;}
+
+/* 팝업 안의 모든 버튼: 마우스를 올리면 손가락 모양 (비활성 버튼은 제외) */
+.popup button:not(:disabled) {cursor:pointer;}
+
+/* 계약서 미리보기: 길어서 화면이 작으면 안에서 스크롤 */
+.pdfPop {max-height:85vh; overflow-y:auto;}
+
+/* ======================= 1. 연장 신청 */
+
+.titleRow {display:flex; justify-content:space-between; align-items:center; margin-bottom:35px;}
+.title {font-size:28px; font-weight:600; color:#000; margin:0;}
+
+.groupTitle {font-size:17px; font-weight:600; color:#000; margin:0 0 15px;}
+
+/* 이름 / 계약기간 / 금액 줄 */
+.infoList {display:flex; flex-direction:column; gap:12px; margin-bottom:30px;}
+.row {display:flex; font-size:15px; line-height:1.0;}
+.label {width:110px; flex-shrink:0; color:#999;}
+.value {color:#000;}
+
+/* 이용기간 버튼 3개 */
+.periodBtn {display:flex; gap:8px; margin-bottom:30px;}
+.periodBtn button {
+    font-size:14px; line-height:1.0;
+    color:#999; min-width:70px; height:34px; padding:0 14px;
+    border:1px solid #aaa; border-radius:6px; background:#fff;
+}
+.periodBtn button.on {border-color:#9B8EC7; background:#9B8EC7; color:#fff;}
+
+/* 동의 체크박스 */
+.agree {display:flex; align-items:flex-start; gap:10px; font-size:14px; line-height:1.7; color:#000; cursor:pointer;}
+.agree input {width:16px; height:16px; margin:3px 0 0; flex-shrink:0; accent-color:#9B8EC7; cursor:pointer;}
+
+/* 서버 문구 · 완료 문구 (검정) */
+.message {font-size:14px; color:#000; margin:15px 0 0;}
+
+/* 작은 버튼 (미리보기, 연장신청, 닫기) */
+.btnRow {text-align:right; margin-top:25px;}
+
+.smallBtn {
+    font-size:14px; line-height:1.0;
+    color:#fff; min-width:70px; height:36px; padding:0 16px;
+    border:none; border-radius:6px; background:#9B8EC7;
+}
+.smallBtn:disabled {opacity:0.5;}
+
+.date {text-align:center; font-size:15px; color:#999; margin:25px 0 0;}
+
+/* ======================= 2. 계약서 미리보기 */
+
+.logo {padding-bottom:15px; border-bottom:1px solid #555; margin-bottom:25px;}
+.logo img {height:22px; display:block;}
+
+.docTitle {font-size:22px; font-weight:600; color:#000; text-align:center; margin:0 0 30px;}
+.secTitle {font-size:18px; font-weight:600; color:#000; margin:30px 0 15px;}
+
+/* 표 */
+.table {width:100%; border-collapse:collapse; font-size:13px; line-height:1.0;}
+.table th, .table td {border:1px solid #ddd; padding:7px 10px; text-align:left; font-weight:400;}
+.table th {text-align:center; color:#333; white-space:nowrap;}
+.table td {color:#000;}
+.table .party {background:#e5e5e5; width:100px;}   /* 회색 칸 */
+.small {font-size:12px;}
+
+/* 특약 사항 */
+.terms {margin:0; padding-left:18px; font-size:13px; line-height:1.6; color:#555;}
+.terms li {margin-bottom:4px;}

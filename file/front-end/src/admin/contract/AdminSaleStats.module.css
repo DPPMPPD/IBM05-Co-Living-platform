@@ -1,0 +1,65 @@
+/* AdminSaleStats.module.css (피그마 ad_sales_stats) */
+.reset p, .reset h2, .reset h3 {margin:0;}
+.reset button:not(:disabled) {cursor:pointer;}
+.reset button:disabled {cursor:default; opacity:0.4;}
+
+/* ======================= 제목 + 달 이동 (제목은 AdminLayout .pageTitle 기본 규격) */
+.titleRow {display:flex; flex-flow:row nowrap; justify-content:space-between; align-items:flex-start;}
+.title {padding:0 !important;}
+
+.monthBox {display:flex; flex-flow:row nowrap; align-items:center; gap:0 10px;}
+.monthBtn {width:24px; height:24px; border:1px solid #aaa; border-radius:4px; background:#fff; font-size:16px; line-height:1.0; color:#000;}
+.monthText {font-size:16px; font-weight:600; line-height:1.0; color:#000;}
+
+.reset .message {margin-bottom:15px; font-size:16px; line-height:1.0; color:#181616;}
+.empty {font-size:16px; line-height:1.0; color:#aaa;}
+
+/* ======================= 위쪽 카드 3개 (490 x 280, 간격 30) */
+.cardRow {display:flex; flex-flow:row nowrap; gap:0 30px;}
+
+.card {flex:1; display:flex; flex-flow:column nowrap; height:280px; padding:16px 18px 0 22px; border-radius:10px; background:#fff;}
+.cardRow .card:nth-child(2) {padding-left:21px;}
+.cardRow .card:nth-child(3) {padding:21px 20px 0 20px;}
+
+.cardTitle {font-size:20px; font-weight:600; line-height:1.0; color:#181616;}
+.reset .cardSub {margin-top:15px; font-size:16px; line-height:1.0; color:#aaa;}
+
+/* 이름 / 금액 한 줄 (아래 줄로 구분, 줄 사이 20px) */
+.line {display:flex; flex-flow:row nowrap; justify-content:space-between; align-items:center; height:36px; padding-bottom:15px; border-bottom:1px solid #aaa; line-height:1.0;}
+.line + .line {margin-top:20px;}
+.cardSub + .line {margin-top:34px;}
+.cardTitle + .line {margin-top:37px;}
+.lineLast {height:20px; padding-bottom:0; border-bottom:none;}
+.label {font-size:16px; color:#aaa;}
+.point {font-size:20px; color:#9B8EC7;}
+.strong {font-size:16px; color:#181616;}
+.strongValue {font-size:20px; color:#181616;}
+
+/* 연체 순위 (이름 · 금액 + 빨강 막대) */
+.rank {display:flex; flex-flow:column nowrap; gap:10px 0;}
+.cardTitle + .rank, .reset .cardTitle + .empty {margin-top:30px;}
+.rank + .rank {margin-top:18px;}
+.rankText {display:flex; flex-flow:row nowrap; justify-content:space-between; font-size:16px; line-height:1.0; color:#000;}
+.track {height:5px; background:#aaa; overflow:hidden;}
+.bar {height:5px; background:#e60012;}
+
+/* ======================= 건물 매출 top4 (도넛 카드 4개) */
+/* 위 카드와 20px 띄우고, 제목과 카드 사이 15px */
+.section {display:flex; flex-flow:column nowrap; gap:15px 0; margin-top:20px;}
+.subTitle {font-size:24px; font-weight:600; line-height:1.0; color:#373737;}
+
+.donutRow {display:flex; flex-flow:row nowrap; gap:0 20px;}
+
+.donutCard {flex:1; height:298px; padding:27px 0 0 27px; border-radius:10px; background:#fff;}
+
+.donutBody {position:relative; margin:44px 0 0 7.5px;}
+/* 도넛 (가운데 글자는 차트 위에 겹침) */
+.donut {position:relative;}
+.donut svg {display:block;}
+.donutCenter {position:absolute; inset:0; display:flex; flex-flow:column nowrap; justify-content:center; align-items:center; gap:5px 0; line-height:1.0;}
+.donutLabel {font-size:12px; color:#aaa;}
+.donutValue {font-size:16px; font-weight:600; color:#181616;}
+
+/* 범례: 보라 네모 + 금액 (네모 옆 간격 5px) */
+.legend {position:absolute; left:185px; top:58px; display:flex; flex-flow:row nowrap; align-items:center; gap:0 5px; font-size:16px; line-height:1.0; color:#000; white-space:nowrap;}
+.legend i {display:block; width:20px; height:20px;}

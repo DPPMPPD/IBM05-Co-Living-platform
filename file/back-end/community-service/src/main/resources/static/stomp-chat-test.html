@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trustay STOMP 채팅 테스트</title>
+<style>
+:root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#17212f;background:#f5f7fb}*{box-sizing:border-box}body{margin:0;padding:30px 16px}.wrap{max-width:850px;margin:auto}h1{font-size:24px;margin:0 0 7px}p{color:#596679;line-height:1.5}.panel{background:white;border:1px solid #dce3ed;border-radius:12px;padding:20px;margin:15px 0;box-shadow:0 2px 8px #1c27350b}.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.field{flex:1;min-width:190px}label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}input,textarea{width:100%;padding:10px 11px;border:1px solid #c8d2e0;border-radius:7px;font:inherit}textarea{min-height:75px;resize:vertical}button{padding:10px 16px;border:0;border-radius:7px;background:#285dd7;color:white;font-weight:650;cursor:pointer}button.alt{background:#e9eef7;color:#203653}button:disabled{opacity:.5;cursor:not-allowed}.status{font-size:13px;font-weight:650;padding:5px 9px;border-radius:6px;background:#f1f3f7}.ok{background:#dff7e8;color:#116239}.bad{background:#fde8e8;color:#a42121}pre{background:#101c2b;color:#d6e5f7;border-radius:8px;padding:13px;min-height:180px;max-height:320px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.hint{font-size:12px;color:#64748b}.tag{font-size:12px;color:#55657d}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Trustay WebSocket 채팅 테스트</h1>
+<p>STOMP.js를 사용한 개발용 테스트 페이지입니다. 서버에서 인증을 아직 구현하지 않았다면 테스트 환경에서만 사용하세요.</p>
+<section class="panel"><h2>1. 연결</h2><div class="row"><div class="field"><label for="url">Gateway WebSocket URL</label><input id="url" value="ws://localhost:8080/ws/community" /></div><button id="connect">연결</button><button id="disconnect" class="alt" disabled>해제</button><span id="status" class="status">연결 안 됨</span></div><div class="row" style="margin-top:12px"><div class="field"><label for="token">JWT (선택, STOMP CONNECT 헤더)</label><input id="token" placeholder="토큰이 필요할 때만 입력 (Bearer 생략 가능)" /></div></div><p class="hint">WebSocket 연결뿐 아니라 STOMP CONNECTED 응답을 받아야 연결 성공으로 표시합니다.</p></section>
+<section class="panel"><h2>2. 채팅방 구독</h2><div class="row"><div class="field"><label for="room">채팅방 ObjectId (24자리)</label><input id="room" placeholder="예: 690b03ff34362528f12fbd8b" /></div><button id="subscribe" disabled>구독</button><button id="unsubscribe" class="alt" disabled>구독 해제</button></div><p id="subinfo" class="tag">구독 전</p></section>
+<section class="panel"><h2>3. 메시지 전송</h2><div class="row"><div class="field"><label for="member">회원 ID (임시 테스트용)</label><input id="member" type="number" min="1" value="2" /></div></div><div style="margin-top:12px"><label for="content">메시지 내용</label><textarea id="content" placeholder="안녕하세요! WebSocket 테스트입니다."></textarea></div><div class="row" style="margin-top:10px"><button id="send" disabled>메시지 전송</button></div><p class="hint">SEND 목적지: /app/chat.send · SUBSCRIBE 목적지: /topic/chat/{chatRoomId}</p></section>
+<section class="panel"><div class="row" style="justify-content:space-between;align-items:center"><h2>4. 송수신 로그</h2><button class="alt" id="clear">로그 지우기</button></div><pre id="log"></pre></section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7/bundles/stomp.umd.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let client=null,subscription=null,subscribedRoom=null;
+function log(message,data){const stamp=new Date().toLocaleTimeString('ko-KR');$('log').textContent+=`[${stamp}] ${message}${data===undefined?'':'\n'+(typeof data==='string'?data:JSON.stringify(data,null,2))}\n\n`;$('log').scrollTop=$('log').scrollHeight;}
+function setConnected(yes){$('status').textContent=yes?'STOMP 연결됨':'연결 안 됨';$('status').className='status '+(yes?'ok':'');$('connect').disabled=yes;$('disconnect').disabled=!yes;$('subscribe').disabled=!yes;$('send').disabled=!yes;}
+function resetSubscription(){subscription=null;subscribedRoom=null;$('unsubscribe').disabled=true;$('subinfo').textContent='구독 전';}
+$('connect').onclick=()=>{
+ if(!window.StompJs){log('STOMP.js 라이브러리를 불러오지 못했습니다. 인터넷 연결 또는 CDN 접근을 확인하세요.');return;}
+ if(client&&client.active)return;
+ const url=$('url').value.trim();if(!/^wss?:\/\//.test(url)){log('ws:// 또는 wss:// 주소를 입력하세요.');return;}
+ const raw=$('token').value.trim();const headers=raw?{Authorization:raw.startsWith('Bearer ')?raw:'Bearer '+raw}:{};
+ client=new StompJs.Client({brokerURL:url,connectHeaders:headers,reconnectDelay:0,heartbeatIncoming:0,heartbeatOutgoing:0,debug:msg=>log('STOMP: '+msg)});
+ client.onConnect=frame=>{setConnected(true);log('STOMP CONNECTED',frame.headers);};
+ client.onStompError=frame=>{log('STOMP ERROR',frame.headers);if(frame.body)log('ERROR body',frame.body);};
+ client.onWebSocketError=e=>log('WebSocket 오류',e.message||String(e));
+ client.onWebSocketClose=e=>{setConnected(false);resetSubscription();log('WebSocket 종료',`code=${e.code}, reason=${e.reason||'(없음)'}`);};
+ client.activate();log('연결 시도: '+url);
+};
+$('disconnect').onclick=async()=>{if(client){await client.deactivate();client=null;}setConnected(false);resetSubscription();};
+$('subscribe').onclick=()=>{
+ if(!client||!client.connected){log('먼저 STOMP에 연결하세요.');return;}
+ const room=$('room').value.trim();if(!/^[a-f\d]{24}$/i.test(room)){log('채팅방 ID는 24자리 ObjectId 문자열이어야 합니다.');return;}
+ if(subscription)subscription.unsubscribe();
+ const destination='/topic/chat/'+room;
+ subscription=client.subscribe(destination,frame=>{let body=frame.body;try{body=JSON.parse(body);}catch{}log('메시지 수신: '+destination,body);});
+ subscribedRoom=room;$('unsubscribe').disabled=false;$('subinfo').textContent='구독 중: '+destination;log('SUBSCRIBE 요청: '+destination);
+};
+$('unsubscribe').onclick=()=>{if(subscription)subscription.unsubscribe();log('구독 해제: '+subscribedRoom);resetSubscription();};
+$('send').onclick=()=>{
+ if(!client||!client.connected){log('먼저 STOMP에 연결하세요.');return;}
+ const chatRoomId=$('room').value.trim(),memberId=Number($('member').value),content=$('content').value.trim();
+ if(!/^[a-f\d]{24}$/i.test(chatRoomId)){log('유효한 채팅방 ID를 입력하세요.');return;}
+ if(!Number.isSafeInteger(memberId)||memberId<=0){log('유효한 회원 ID를 입력하세요.');return;}
+ if(!content){log('메시지 내용을 입력하세요.');return;}
+ const payload={chatRoomId,memberId,content};client.publish({destination:'/app/chat.send',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});log('SEND 요청: /app/chat.send',payload);
+};
+$('clear').onclick=()=>{$('log').textContent='';};
+log('준비 완료. 연결 → 구독 → 전송 순서로 테스트하세요.');
+</script></body></html>

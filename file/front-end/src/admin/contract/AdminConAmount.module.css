@@ -1,0 +1,69 @@
+/* AdminConAmount.module.css */
+.reset p {margin:0;}
+.reset button {cursor:pointer;}
+
+/* ======================= 제목 + 버튼 */
+.titleRow {display:flex; flex-flow:row nowrap; justify-content:space-between; align-items:flex-start; width:1530px; height:47px;}
+
+.listBtn {width:80px; height:36px; margin-top:-4px; font-size:16px; line-height:1.0; color:#000; border:none; background:#AFAFAF;}
+
+.message {font-size:14px; line-height:1.0; color:#000; padding-bottom:15px;}
+
+/* ======================= 요약 (회색 칸 5개) */
+.summary {display:flex; flex-flow:row nowrap; width:1530px; height:150px; background:#C4C4C4;}
+
+.sumItem {display:flex; flex-flow:column nowrap; align-items:flex-start; border-left:1px solid #B7B7B7;}
+.sumItem:first-child {border-left:none;}
+.sumId {width:302px; padding:38px 0 0 30px; gap:27px 0;}
+.sumPerson {width:283px; padding:34px 0 0 20px; gap:15px 0;}
+.sumWide {width:380px; padding:50px 0 0 19px; gap:16px 0;}
+.sumState {width:282px; padding:49px 0 0 19px; gap:13px 0;}
+.sumType {width:283px; padding:51px 0 0 40px; gap:15px 0;}
+
+.sumLabel {font-size:16px; line-height:1.0; color:#000;}
+.sumText {font-size:18px; line-height:1.0; color:#000;}
+.sumBig {font-size:24px; font-weight:700; line-height:1.0; color:#000;}
+
+.badge {width:100px; height:20px; display:flex; justify-content:center; align-items:center; font-size:13px; line-height:1.0; color:#000; border-radius:10px; background:#fff;}
+
+/* ======================= 흰 상자 */
+.boxRow {display:flex; flex-flow:row nowrap; gap:0 15px; width:1530px;}
+.rowTop {margin-top:14px;}
+.rowBottom {margin-top:27px;}
+
+.box {background:#fff;}
+.mainBox {width:932px; height:260px; padding:30px 0 0 38px;}
+.sideBox {width:583px; height:260px; padding:66px 0 0 15px;}
+.fullBox {width:1530px; height:254px; padding:22px 0 0 40px;}
+
+.boxTitle {font-size:16px; font-weight:600; line-height:1.0; color:#000;}
+
+.empty {font-size:16px; line-height:1.0; color:#000; margin-top:22px;}
+
+/* ======================= 계약 금액 정보 */
+.amountList {display:flex; flex-flow:column nowrap; gap:16px 0; margin-top:17px;}
+.amountRow {display:flex; flex-flow:row nowrap; align-items:center;}
+.amountLabel {width:92px; margin-left:18px; flex-shrink:0; font-size:15px; line-height:1.0; color:#000;}
+.amountValue {width:747px; height:38px; display:flex; justify-content:center; align-items:center; padding-left:30px; background:#eee; font-size:16px; line-height:1.0; color:#000;}
+
+/* ======================= 납부 상태 (이름 / 값) */
+.cols {display:flex; flex-flow:row nowrap; margin-top:21px;}
+.col {width:254px; display:flex; flex-flow:column nowrap;}
+.colRight {margin-top:2px;}
+
+.row {display:flex; flex-flow:row nowrap; align-items:center; height:31px; font-size:16px; line-height:1.0; color:#000;}
+.rowTall {height:37px;}
+.label {width:100px; flex-shrink:0;}
+
+.tag {width:50px; height:20px; display:flex; justify-content:center; align-items:center; font-size:13px; line-height:1.0; color:#000; border-radius:4px; background:#eee;}
+
+/* ======================= 청구 내역 표 */
+.table {width:1451px; margin-top:21px; table-layout:fixed; border-collapse:collapse; font-size:16px; line-height:1.0; text-align:center;}
+.table th {height:31px; background:#eee; color:#000; font-weight:400; border:1px solid #aaa;}
+.table td {height:31px; color:#000; border:1px solid #aaa;}
+.table th:nth-child(-n+5) {width:250px;}
+
+/* ======================= 페이지 이동 ( < > ) */
+.arrows {display:flex; flex-flow:row nowrap; justify-content:center; width:1451px; margin-top:11px;}
+.arrows button {width:20px; height:25px; font-size:20px; line-height:1.0; color:#000; border:none; background:transparent;}
+.arrows .pageNum {font-size:14px; font-weight:400;}

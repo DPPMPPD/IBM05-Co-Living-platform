@@ -1,0 +1,29 @@
+/* AdminConList.module.css */
+/* ======================= 제목 + 검색 */
+
+.titleRow {display:flex; flex-flow:row nowrap; justify-content:space-between; align-items:flex-start;}
+
+.searchBox {display:flex; flex-flow:row nowrap; gap:0 5px;}
+
+/* 검색창 · 버튼 (피그마: 300 × 33 / 52 × 33) */
+.searchInput {box-sizing:border-box; width:300px; height:33px; padding:0 10px; border:1px solid #aaa; background:#fff; font-size:14px; line-height:1.0; color:#000;}
+
+.searchBtn {width:52px; height:33px; padding:0; border:none; background:#aaa; font-size:14px; line-height:1.0; color:#fff; cursor:pointer;}
+
+/* 서버 문구 (검정) */
+.message {font-size:14px; line-height:1.0; color:#000; margin:0; padding-bottom:15px;}
+
+/* ======================= 표 (피그마: 머리글·줄 높이 36, 번호 열 100, 나머지 열은 같은 너비) */
+.table {width:100%; margin-top:36px; table-layout:fixed; border-collapse:collapse; background:#fff; font-size:16px; line-height:1.0; text-align:center;}
+.table th:first-child {width:100px;}
+.table th {height:36px; padding:0; background:#C4C4C4; color:#000; font-weight:500; border:1px solid #aaa;}
+.table td {height:36px; padding:0; color:#000; border:1px solid #ddd;}
+
+/* 줄 전체가 버튼 (누르면 상세) */
+.clickRow {cursor:pointer;}
+.clickRow:hover {background:#f6f4ff;}
+
+/* ======================= 페이지 번호 (피그마: 30 × 30, 간격 10) */
+.pages {display:flex; flex-flow:row nowrap; justify-content:center; gap:0 10px; padding-top:45px;}
+.pages button {width:30px; height:30px; padding:0; border:none; background:#C4C4C4; font-size:16px; line-height:1.0; color:#000; cursor:pointer;}
+.pages button.on {background:#8A8A8A;}

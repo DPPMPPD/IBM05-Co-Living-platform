@@ -1,0 +1,191 @@
+.container {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #fff;
+    color: #111;
+}
+
+/* 상단 헤더 */
+.header {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 64px;
+
+    border-bottom: 1px solid #ddd;
+}
+
+.header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+    color: #111;
+}
+
+.backButton {
+    position: absolute;
+    left: 12px;
+
+    width: 32px;
+    height: 32px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    font-size: 32px;
+    line-height: 1;
+    color: #333;
+    cursor: pointer;
+}
+
+/* 회원 검색 */
+.searchArea {
+    padding: 20px 24px;
+}
+
+.searchInput {
+    width: 100%;
+    height: 38px;
+
+    padding: 0 12px;
+
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+
+    background-color: #fff;
+    color: #111;
+    font-size: 14px;
+
+    box-sizing: border-box;
+}
+
+.searchInput:focus {
+    border-color: #9b8bc5;
+}
+
+/* 전체 선택 */
+.selectAll {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 4px 16px 12px;
+
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* 체크박스 */
+.container input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+
+    accent-color: #9b8bc5;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* 회원 목록 */
+.memberList {
+    flex: 1;
+    min-height: 0;
+
+    padding: 0 16px;
+    overflow-y: auto;
+}
+
+/* 개별 회원 */
+.memberItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 52px;
+    padding: 8px;
+
+    border-radius: 6px;
+    box-sizing: border-box;
+
+    cursor: pointer;
+}
+
+.memberItem:hover {
+    background-color: #f4f1fa;
+}
+
+.memberIcon {
+    width: 26px;
+    height: 26px;
+
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.memberName {
+    flex: 1;
+    min-width: 0;
+
+    font-size: 14px;
+    color: #111;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 하단 영역 */
+.footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 12px;
+}
+
+.selectedCount {
+    text-align: right;
+    font-size: 12px;
+    color: #8b79b7;
+}
+
+.selectButton {
+    width: 100%;
+    height: 44px;
+
+    border: none;
+    border-radius: 5px;
+
+    background-color: #9b8bc5;
+    color: #fff;
+
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.selectButton:hover:not(:disabled) {
+    background-color: #8875b7;
+}
+
+.selectButton:disabled {
+    background-color: #d4cce5;
+    cursor: default;
+}
+
+/* 로딩 및 빈 목록 */
+.empty {
+    padding: 24px 8px;
+    text-align: center;
+    font-size: 14px;
+    color: #888;
+}

@@ -1,0 +1,67 @@
+/* 팝업 높이 612 = 위아래 padding 80 + 내용 532 */
+.step3 {height: 532px;}
+.step3_1 {height:270px;}
+.step3 p {line-height: 1.0; margin: 0;}
+
+/* 제목 + 미리보기 버튼 */
+.titleRow {display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;}
+.title {font-size: 32px; font-weight: 600; color: #000;}
+
+.groupTitle {font-size: 18px; font-weight: 600; color: #000; margin-bottom: 20px !important;}
+
+/* 이름 / 계약기간 / 금액 줄 */
+.infoList {display: flex; flex-direction: column; gap: 15px; margin-bottom: 40px;}
+.row {display: flex; font-size: 16px; line-height: 1.0;}
+.label {width: 120px; flex-shrink: 0; color: #999;}
+.value {color: #000;}
+
+/* 12개월 뱃지 */
+.badge {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: #9B8EC7;
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.0;
+}
+
+/* 동의 체크박스 */
+.agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 40px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #000;
+    cursor: pointer;
+}
+.agree input {width: 16px; height: 16px; margin: 3px 0 0; flex-shrink: 0; accent-color: #9B8EC7; cursor: pointer;}
+
+.error {font-size: 14px; color: #e05a5a; margin-top: 15px !important;}
+
+/* 작은 버튼 (미리보기, 신청, 확인) */
+.btnRow {text-align: right; margin-top: 30px;}
+
+.smallBtn {
+    min-width: 70px;
+    height: 36px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 6px;
+    background: #9B8EC7;
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.0;
+    cursor: pointer;
+}
+.smallBtn:disabled {opacity: 0.5; cursor: default;}
+
+.date {text-align: center; font-size: 15px; color: #999; margin-top: 30px !important;}
+
+/* 신청 완료 화면 (가운데 정렬) */
+.done {display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px;}
+.doneMsg {font-size: 24px; font-weight: 500; color: #000; margin-bottom: 10px !important;}
+.doneSub {font-size: 15px; color: #666;}
+.done .smallBtn {margin-top: 20px; min-width: 120px;}

@@ -1,0 +1,38 @@
+/* AccountMyPropertyTab.module.css - 계약 상태 조회 (피그마 1100px 본문 기준) */
+/* 본문 바깥 틀(width·height)은 Mypage.module.css의 .pagecon이 담당 */
+
+/* ===== 공통 ===== */
+.accountMyPropertyTab p {margin: 0; line-height: 1.0;}
+.accountMyPropertyTab button:not(:disabled) {cursor: pointer;}
+
+
+/* ===== 제목 ===== */
+.title {padding: 14px 0 0 17px; font-size: 32px; font-weight: 700; color: #000;}
+
+
+/* ===== 단계 영역 (원·선은 왼쪽 위치를 코드에서 지정) ===== */
+.steps {position: relative; height: 371px; margin-top: 203px;}
+
+/* 원 + 글자 */
+.step {position: absolute; top: 0; width: 125px;}
+.circle {
+    position: relative; box-sizing: border-box;
+    width: 125px; height: 125px;
+    border: 12px solid #d9d9d9; border-radius: 50%;
+}
+.circleOn {border-color: #9B8EC7;}
+.check {position: absolute; top: -12px; left: -12px;}
+
+/* 원 아래 글자 */
+.label {padding-top: 31px; text-align: center; font-size: 18px; font-weight: 500; color: #aaa; white-space: nowrap;}
+.labelOn {color: #000;}
+
+/* 원과 원 사이 선 */
+.line {position: absolute; top: 60px; height: 10px; background: #9B8EC7;}
+
+/* 2단계(계약 완료 → 계약 종료)는 글자가 조금 더 아래 */
+.stepsEnd .label {padding-top: 47px;}
+
+
+/* ===== 안내 문구 (취소·계약 없음 등) ===== */
+.notice {padding-top: 203px; text-align: center; font-size: 20px; color: #aaa;}

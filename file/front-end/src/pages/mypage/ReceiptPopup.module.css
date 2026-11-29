@@ -1,0 +1,43 @@
+/* ReceiptPopup.module.css */
+.backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    cursor: pointer;                  /* 바깥(어두운 곳)을 누르면 닫히니까 손가락 모양 */
+}
+
+.popup {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px 50px;
+    width:650px;
+    cursor: default;                  /* 영수증 안쪽은 눌러도 안 닫히니까 기본 화살표 */
+}
+
+.popup p {line-height:1.0;}
+
+/* 팝업 안의 모든 버튼: 마우스를 올리면 손가락 모양 (비활성 버튼은 제외) */
+.popup button:not(:disabled) {cursor:pointer;}
+
+/* 영수증은 피그마처럼 좁게 */
+.receiptPop {width:430px;}
+
+/* ======================= 결제 영수증 */
+
+.logo {text-align:center; margin-bottom:20px;}
+.logo img {height:30px;}
+
+.title {font-size:20px; font-weight:600; color:#000; text-align:center; margin:0 0 20px;}
+
+/* 점선 사이의 항목들 */
+.list {display:flex; flex-direction:column; gap:20px; padding:25px 0; border-top:1px dashed #aaa; border-bottom:1px dashed #aaa;}
+.row {display:flex; justify-content:space-between; align-items:center; font-size:14px; line-height:1.0;}
+.label {color:#000;}
+.value {color:#000;}
+.bigValue {font-size:22px; font-weight:700; color:#000;}
+
+.date {text-align:center; font-size:14px; color:#999; margin:25px 0 0;}

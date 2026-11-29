@@ -1,0 +1,59 @@
+.container {width:100%; background:#eee;}
+
+.regionwrap {width:1200px; margin:150px auto;}
+
+.title {font-size:32px; font-weight:600; line-height:1.0; margin-bottom:30px;}
+
+.tabs {font-size:16px; display:flex; flex-flow:row wrap; gap: 10px; margin:0 0 30px;}
+
+.tabs li button {
+    padding: 5px 10px; background:#d7d7d7; border-radius:20px; cursor:pointer;
+}
+
+.tabs li .active {background:#9B8EC7; color:#fff;}
+
+.wrap {display:flex; gap: 30px 30px; flex-flow:row wrap; height:auto;}
+
+.item {height:auto}
+
+.link {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    background:#fff;
+    width:380px;
+    border-radius: 20px;
+    height:100%; overflow:hidden;
+    position:relative;
+}
+
+.link:hover .image {transform: scale(1.05);}
+
+.status {
+    position:absolute; top:15px; left:15px; color:#fff; font-size:18px; font-weight:400;
+    background:#9B8EC7; padding:5px 10px; border-radius: 10px;
+}
+
+.thumb {
+    height: 200px;
+    overflow: hidden;
+}
+
+.image {
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+}
+
+.textwrap { padding: 10px; }
+
+.textwrap .text {line-height:1.0; margin-bottom:10px;}
+.textwrap .text:last-child {margin-bottom:0;}
+
+.name {
+    font-size:20px; font-weight:600; color:#000;
+}
+
+.vacant {background:#4BDB61;}
+
+.price, .etc {color:#aaa;}

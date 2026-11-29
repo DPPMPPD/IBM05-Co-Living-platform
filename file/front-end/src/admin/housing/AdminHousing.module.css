@@ -1,0 +1,34 @@
+.titlewrap {display:flex; flex-flow:row nowrap; justify-content: space-between; align-items: start;}
+.titlewrap form {display:flex; gap: 0 5px; height:32px;}
+.titlewrap form input {width:300px; padding: 8px 10px; line-height: 1.0; border:1px solid #aaa;}
+.titlewrap form input::placeholder {line-height: 1.0;}
+.titlewrap form button {line-height: 1.0; background:#aaa; padding:8px 10px; cursor:pointer;}
+
+.tabs {
+    display:flex; margin-top:30px;
+}
+
+.tabs li a {line-height:1.0; padding:10px 0; text-align:center; width:180px; background:#dedede;
+color:#000;}
+.tabs li a:hover {color:#D47575;}
+.tabs li a.active { background:#aaa;}
+
+.tabLink {display:flex; flex-flow:row nowrap; justify-content: space-between; align-items: end;}
+.tabLink button {width:80px; line-height: 1.0; padding:10px 0; cursor:pointer;}
+.tabLink button:nth-child(1) {background:#d3d3d3; margin-right:10px;}
+.tabLink button:nth-child(2) {background:#aaa;}
+
+.pagination {
+    width:100%; margin-top:15px;
+    display:flex; flex-flow:row nowrap; gap:0 10px; justify-content: center;
+}
+
+.pagination button {
+    font-weight:500; line-height:1.0;
+    padding:8px 10px; background:#c7c7c7c7;
+    cursor:pointer;
+}
+
+.pagination .active {
+    background:#7c7c7c;
+}

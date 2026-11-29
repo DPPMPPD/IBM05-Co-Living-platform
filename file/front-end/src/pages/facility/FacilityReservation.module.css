@@ -1,0 +1,52 @@
+.wrap { width: 1200px; margin: 120px auto 120px; display: flex; flex-direction: column; gap: 28px; }
+
+.panel { background: #fff; border-radius: 20px; padding: 28px 30px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); }
+.panelTitle { font-size: 20px; font-weight: 700; margin: 0 0 18px; color: #3d3466; }
+.empty { color: #999; margin: 0; }
+
+.notice { background: #fff; border-radius: 20px; padding: 60px 30px; text-align: center; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); font-size: 18px; color: #555; line-height: 1.7; }
+.primaryLink { display: inline-block; margin-top: 14px; padding: 10px 24px; border-radius: 22px; background: #9B8EC7; color: #fff; }
+.primaryLink:hover { background: #8a7cba; color: #fff; }
+
+/* 시설 선택 */
+.facilityGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.facilityCard {
+    display: flex; flex-direction: column; gap: 6px; text-align: left; cursor: pointer;
+    padding: 16px 18px; border: 2px solid #e4def5; border-radius: 16px; background: #fff;
+    transition: border-color 0.15s, background 0.15s;
+}
+.facilityCard:hover { border-color: #9B8EC7; }
+.facilityActive { border-color: #9B8EC7; background: #f4f1fb; }
+.facilityName { font-size: 18px; font-weight: 700; color: #3d3466; }
+.facilityTime { font-size: 13px; color: #8c80bd; }
+.facilityDesc { font-size: 14px; color: #666; }
+
+/* 날짜와 슬롯 */
+.dateRow { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.dateInput { border: 1px solid #bbb; border-radius: 10px; padding: 8px 12px; font-size: 15px; }
+.selectedName { color: #7a6cb3; font-weight: 700; }
+.slotGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.slot {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 12px 8px; border-radius: 14px; border: 2px solid #9B8EC7; background: #fff;
+    color: #3d3466; font-weight: 600; cursor: pointer;
+}
+.slot small { font-weight: 400; color: #8c80bd; }
+.slot:hover:not(:disabled) { background: #9B8EC7; color: #fff; }
+.slot:hover:not(:disabled) small { color: #fff; }
+.slot:disabled { border-color: #ddd; background: #f3f3f3; color: #aaa; cursor: not-allowed; }
+.slot:disabled small { color: #bbb; }
+
+/* 내 예약 */
+.reservationList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.reservationItem {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 18px; border: 1px solid #e4def5; border-radius: 14px;
+}
+.reservationWhen { margin-left: 12px; color: #666; font-size: 14px; }
+.cancelBtn {
+    border: 1px solid #c0392b; background: #fff; color: #c0392b; border-radius: 18px;
+    padding: 6px 16px; cursor: pointer; font-size: 14px;
+}
+.cancelBtn:hover:not(:disabled) { background: #c0392b; color: #fff; }
+.cancelBtn:disabled { opacity: 0.5; cursor: default; }

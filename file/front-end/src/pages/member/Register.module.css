@@ -1,0 +1,60 @@
+.joinCon {
+    width:1200px; background:#fff; margin:120px auto; padding: 40px 175px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); border-radius:10px;
+}
+
+.joinTitle, .joinDes {text-align:center;}
+.joinTitle, .joinDes, .label, .input {line-height:1.0;}
+
+.joinTitle {font-size:32px; font-weight:600; margin-bottom:20px;}
+.joinDes {color:#aaa; font-size:16px;}
+
+.inputwrap {
+    display:flex; flex-flow:row nowrap; margin-top:30px; gap:0 30px;
+    margin-bottom:30px;
+}
+
+.inputForm {
+    width:100%;
+}
+
+.label {
+    font-size:18px; font-weight:500; color:#000; margin-bottom:10px;
+}
+
+.input {
+    width:100%; padding:0 10px; height:50px; border-radius: 10px;
+    border:1px solid #aaa;
+}
+
+.input::placeholder {color:#aaa;}
+
+.agree {display:flex; align-items: center;}
+.agree input {margin-right:5px;}
+.agree label {font-size:16px; color:#000;}
+
+.signup {
+    margin-top:60px; display:flex; flex-flow:column nowrap;
+    align-items: center; gap: 5px;
+}
+.signup img {margin-left:5px;}
+.joinbtn {
+    font-size:20px; font-weight:400; background:#9B8EC7; width:400px;
+    color:#fff; padding: 20px 0; border-radius:10px; cursor:pointer;
+}
+
+.social { width:400px; display:flex; gap: 0 5px; flex-flow:row nowrap;}
+.social button {
+    padding:20px 0; border-radius: 10px; font-size:20px; line-height:1.0; width:100%;
+    display:flex; justify-content: center; align-items: center;
+    cursor:pointer;
+}
+.social button img {margin-right:5px;}
+.kakaoBtn {
+    background:#FFE812; color:#3F3F3F;
+}
+.naverBtn {
+    background:#00BF19; color:#fff;
+}
+
+.error {text-align:center; width:100%; margin-top:15px;}

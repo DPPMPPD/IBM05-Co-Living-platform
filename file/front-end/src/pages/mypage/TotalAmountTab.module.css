@@ -1,0 +1,84 @@
+/* TotalAmountTab.module.css - 청구 내역 조회 (피그마 1100px 본문 기준) */
+/* 본문 바깥 틀(width·height)은 Mypage.module.css의 .pagecon이 담당 */
+
+/* ===== 공통 ===== */
+.TotalAmountTab p {margin: 0; line-height: 1.0;}
+.TotalAmountTab button:not(:disabled) {cursor: pointer;}
+
+
+/* ===== 제목 + 상태 태그 ===== */
+.titleArea {
+    display: flex; align-items: center; gap: 12px;
+    padding: 5px 0 25px;
+    border-bottom: 1px solid #aaa;
+}
+.title {font-size: 32px; font-weight: 700; color: #000;}
+
+.titleTag {
+    display: flex; align-items: center; justify-content: center;
+    width: 80px; height: 38px; padding: 0 12px;   /* 글자가 길면 옆으로 늘어남 */
+    border: 1px solid #9B8EC7; border-radius: 5px;
+    font-size: 16px; line-height: 1.0; color: #9B8EC7; white-space: nowrap;
+}
+
+
+/* ===== 연월 화살표 ===== */
+.monthNav {
+    display: flex; align-items: center; justify-content: center; gap: 28px;
+    height: 40px; margin-top: 20px;
+}
+.monthNav p {font-size: 20px; font-weight: 500; color: #000;}
+.monthNav button {display: flex; padding: 0; border: none; background: none;}
+
+
+/* ===== 월 버튼 12개 (같은 폭으로 나눔) ===== */
+.monthBtns {display: flex; margin-top: 25px;}
+.monthBtns button {
+    flex: 1; height: 40px;
+    border: none; border-radius: 20px; background: none;
+    font-size: 20px; font-weight: 500; line-height: 1.0; color: #181616;
+}
+.monthBtns button.on {background: #9B8EC7; color: #fff;}
+
+
+/* ===== 안내 문구 ===== */
+.message {margin-top: 60px !important; text-align: center; font-size: 18px; color: #aaa;}
+
+
+/* ===== 이용기간 ===== */
+.periodBox {
+    display: flex; align-items: center; gap: 30px;
+    height: 52px; margin-top: 25px; padding: 0 10px;
+    border: 1px solid #ddd;
+    font-size: 20px; line-height: 1.0; color: #9B8EC7;
+}
+
+
+/* ===== 금액 정보 (왼쪽 내역 | 오른쪽 합계) ===== */
+.amountBox {display: flex; margin-top: 30px; border: 1px solid #ddd;}
+
+/* 왼쪽 내역 (첫 달은 보증금 줄이 생겨서 박스가 아래로 늘어남) */
+.amountInfo {flex: 1; padding: 15px 10px 14px; border-right: 1px solid #ddd;}
+.amountTitle {margin-bottom: 30px !important; font-size: 18px; font-weight: 600; color: #000;}
+
+.amountInfo dl {margin: 0;}
+.amountInfo dl div {display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;}
+.amountInfo dl div:last-child {margin-bottom: 0;}
+.amountInfo dt {font-size: 18px; font-weight: 400; line-height: 1.0; color: #aaa;}
+.amountInfo dd {margin: 0; font-size: 18px; font-weight: 500; line-height: 1.0; color: #000;}
+.amountInfo dd.due {font-weight: 400; color: #9B8EC7;}
+
+/* 오른쪽 합계 (오른쪽 정렬) */
+.totalBox {flex: 1; display: flex; align-items: center; justify-content: flex-end; gap: 30px; padding: 0 11px 0 10px; white-space: nowrap;}
+.totalLabel {display: flex; gap: 13px; font-size: 24px; font-weight: 500; color: #aaa;}
+.totalPrice {font-size: 24px; font-weight: 700; color: #9B8EC7;}
+
+
+/* ===== 결제 버튼 ===== */
+.payArea {display: flex; justify-content: flex-end; margin-top: 60px;}
+.payBtn {
+    width: 80px; height: 40px;
+    border: none; border-radius: 5px; background: #9B8EC7;
+    font-size: 16px; line-height: 1.0; color: #fff;
+}
+.payBtn:disabled {background: #ccc; cursor: not-allowed;}

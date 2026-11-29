@@ -1,0 +1,89 @@
+
+.noticeWriteWrap {
+    width: 100%;
+}
+
+.writeForm {
+    margin-top: 30px;
+    border-top: 1px solid #ddd;
+}
+
+.formRow {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    gap: 30px;
+}
+
+.formRow label {
+    width: 100px;
+    font-weight: 600;
+    color: #333;
+    line-height:1.0;
+    flex-shrink: 0;
+}
+
+.formRow input[type="text"] {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.editorArea {
+    flex: 1;
+    min-width: 0;
+}
+
+.editorArea :global(.ql-toolbar) {
+    border: 1px solid #ddd;
+    border-radius: 4px 4px 0 0;
+    background: #fafafa;
+}
+
+.editorArea :global(.ql-container) {
+    border: 1px solid #ddd;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    font-size: 15px;
+    background:#fff;
+    height:300px;
+    overflow:auto;
+}
+
+.editorArea :global(.ql-editor) {
+    height: 100%;
+    line-height: 1.5;
+    
+}
+
+.editorArea :global(.ql-editor.ql-blank::before) {
+    font-style: normal;
+    color: #aaa;
+}
+
+.bottomArea {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.bottomArea button {
+    padding: 8px 20px;
+    background: #d3d3d3;
+    cursor: pointer;
+    line-height: 1.0;
+}
+
+.bottomArea button:last-child {
+    background:#aaa;
+}
+
+.bottomArea button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

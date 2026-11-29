@@ -1,0 +1,152 @@
+/* 커스텀 알림창 외부 배경 */
+.backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background-color: rgba(0, 0, 0, 0.35);
+
+    box-sizing: border-box;
+}
+
+/* 알림창 본체 */
+.alertBox {
+    width: 100%;
+    max-width: 290px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 26px 20px 20px;
+
+    background-color: #fff;
+    border-radius: 14px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+
+    box-sizing: border-box;
+
+    animation: alertAppear 0.18s ease-out;
+}
+
+/* 상단 상태 아이콘 */
+.alertIcon {
+    width: 52px;
+    height: 52px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 16px;
+
+    border-radius: 50%;
+
+    background-color: #f0ebfa;
+    color: #9b8bc5;
+
+    font-size: 28px;
+    font-weight: 600;
+}
+
+/* 성공 아이콘 */
+.successIcon {
+    background-color: #eee9f8;
+    color: #8b79b7;
+}
+
+/* 실패 아이콘 */
+.errorIcon {
+    background-color: #fceaea;
+    color: #d66b6b;
+}
+
+/* 제목 */
+.title {
+    margin: 0 0 12px;
+
+    color: #222;
+    font-size: 18px;
+    font-weight: 600;
+
+    text-align: center;
+}
+
+/* 메시지 */
+.message {
+    margin: 0 0 24px;
+
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+
+    text-align: center;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* 버튼 영역 */
+.actions {
+    width: 100%;
+
+    display: flex;
+    gap: 8px;
+}
+
+/* 공통 버튼 */
+.confirmButton,
+.cancelButton {
+    flex: 1;
+
+    height: 42px;
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: background-color 0.15s;
+}
+
+/* 확인 및 발송 버튼 */
+.confirmButton {
+    background-color: #9b8bc5;
+    color: #fff;
+}
+
+.confirmButton:hover {
+    background-color: #8875b7;
+}
+
+/* 취소 버튼 */
+.cancelButton {
+    background-color: #f0f0f0;
+    color: #666;
+}
+
+.cancelButton:hover {
+    background-color: #e4e4e4;
+}
+
+/* 등장 애니메이션 */
+@keyframes alertAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

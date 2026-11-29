@@ -1,0 +1,32 @@
+.create-chat-button{
+    position: absolute;
+
+    right: 8px;
+    bottom: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+    padding: 5px 5px;
+
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    z-index: 10;
+
+    transition: filter 0.2s ease;
+}
+
+.create-chat-button img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.create-chat-button:hover {
+    transform: scale(1.05);
+}

@@ -1,0 +1,39 @@
+.titlewrap {
+    display:flex; flex-flow:row nowrap; justify-content: space-between; align-items: start;
+    color:#000; line-height: 1.0;
+}
+.title {font-size:24px; font-weight:600; color:#000; line-height:1.0;}
+.titlewrap button {width:80px; padding:10px 0; background:#aaa; cursor:pointer;}
+
+.b_form {width:100%; color:#000; font-size:16px; margin-top:20px; border:1px solid #aaa; table-layout: fixed;}
+.b_form th, .b_form td {padding:8px 10px;}
+.b_form tr {border-bottom:1px solid #aaa;}
+.b_form th {font-weight:500; background:#d7d7d7; text-align:center; width:120px;}
+.thCol {
+  width: 120px;     
+}
+.b_form td {background: #fff;}
+.b_form td input[type="text"],
+.b_form td input[type="number"],
+.b_form td input[type="date"] {border:none; width:100%;box-sizing: border-box;}
+
+.b_form input[type="date"]::-webkit-calendar-picker-indicator {
+    display: none;
+}
+
+.fileBtn {padding:5px; background:#aaa; line-height:1.0; margin-right:10px; cursor:pointer;}
+.b_form input::placeholder {color:#aaa;}
+
+.b_form tr:nth-child(2) td:last-child {}
+.b_form tr:nth-child(2) td:last-child label {white-space: nowrap; margin-right:10px;}
+.b_form tr:nth-child(2) td:last-child label input {margin-right:5px;}
+
+.title:nth-child(3), .title2 {margin-top:30px;}
+.title2 {font-size:24px; font-weight:600; line-height: 1.0; color:#000;}
+
+.textarea {
+    width:100%; border:none; padding:10px; margin-top:20px; height:250px; overflow:auto;
+    box-sizing:border-box; word-break: keep-all;
+}
+
+.b_form select {border:none;}

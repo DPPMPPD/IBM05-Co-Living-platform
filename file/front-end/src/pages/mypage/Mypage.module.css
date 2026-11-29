@@ -1,0 +1,17 @@
+.mypage {width:1500px; margin:120px auto; display:flex; flex-flow:row nowrap; gap:0 30px;}
+
+.sidebar, .pagecon {background:#fff; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); border-radius:20px;}
+
+.sidebar {width:270px; flex-shrink:0; padding:30px 35px; height:670px;}
+
+.pageTitle {
+    padding-bottom:15px; border-bottom:1px solid #aaa; margin-bottom:15px; 
+    color:#9B8EC7; line-height:1.0; font-weight:500;
+}
+
+.navLink {color:#aaa; width:100%; padding:15px; line-height: 1.0;}
+.active {color:#fff; background:#9B8EC7;}
+
+/* ===============================여기부터 본문 기본 css */
+
+.pagecon {padding:40px 50px; flex:1; min-width:0;}

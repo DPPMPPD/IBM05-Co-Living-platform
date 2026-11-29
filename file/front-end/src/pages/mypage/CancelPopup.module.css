@@ -1,0 +1,39 @@
+.backdrop {
+    position: fixed;
+    inset: 0;                         
+    background: rgba(0, 0, 0, 0.2);    
+    display: flex;
+    align-items: center;            
+    justify-content: center;
+    z-index: 1000;                
+}
+
+.popup {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px 50px;
+    width:650px;
+}
+
+.popup p {line-height:1.0;}
+
+/* 팝업 안의 모든 버튼: 마우스를 올리면 손가락 모양 (비활성 버튼은 제외) */
+.popup button:not(:disabled) {cursor:pointer;}
+
+/* 팝업 크기 (위아래 padding 80 + 270 = 피그마 높이 350), 내용 가운데 정렬 */
+.cancelPop {height:270px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;}
+
+/* ======================= 취소 완료 팝업 */
+
+.msg {font-size:24px; font-weight:500; color:#000; margin-bottom:15px;}
+.sub {font-size:15px; color:#999;}
+
+.okBox {text-align:center; margin-top:35px;}
+
+.okBtn {
+    font-size:15px; line-height:1.0;
+    color:#fff; min-width:120px; height:40px; padding:0 20px;
+    border-radius:6px; background:#9B8EC7;
+}
+
+.okBtn:disabled {opacity:0.5;}

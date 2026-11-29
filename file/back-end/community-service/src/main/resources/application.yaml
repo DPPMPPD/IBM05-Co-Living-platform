@@ -1,0 +1,44 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: community-service
+  mongodb:
+      uri: ${SPRING_MONGODB_URI}
+  # 추후 추가 예정
+  kafka:
+    kafka-server: localhost:9092
+    bootstrap-server: localhost:9092
+    consumer:
+      group-id: community-group
+      # 카프가 내 들어와 있는 메시지 중 처음 메시지부터 읽음
+      auto-offset-reset: earliest
+    # DLT 메시지 발행을 위한 Producer 설정
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+  ai:
+    google:
+      genai:
+        api-key: ${GOOGLE_API_KEY}
+        chat:
+          model: gemini-flash-lite-latest
+  #STOMP 인증을 위한 jwt 공개 발급키 사용
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          public-key-location: ${JWT_PUBLIC_KEY_LOCATION:classpath:keys/jwt-public.pem}
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+
+logging:
+  file:
+    name: ./logs/community-service.log
+

@@ -1,0 +1,488 @@
+.wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* 기본 상태 */
+.alarm-btn {
+    transform: scale(1);
+    transition: transform 0.1s ease;
+}
+
+/* 마우스 hover */
+.alarm-btn:hover {
+    transform: scale(1.05);
+}
+
+/* 오버레이가 열려 있는 상태 */
+.alarm-btn-active,
+.alarm-btn-active:hover {
+    transform: scale(1.1);
+}
+
+.overlay {
+    position: absolute;
+    top: calc(100% + 14px);
+    right:0;
+
+    width: 360px;
+    max-width: calc(100vw - 24px);
+    max-height: 420px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+    z-index: 1000;
+    overflow: visible;
+    color: #222;
+}
+
+.list {
+    max-height: 320px;
+    padding: 12px;
+    overflow-y: auto;
+    background: #e5e5e5;
+}
+
+.empty {
+    padding: 36px 16px;
+    text-align: center;
+    color: #999;
+    font-size: 13px;
+    justify-content: center;
+}
+
+.header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+
+    border-radius: 12px 12px 0 0;
+}
+
+.header h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.settingsBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.settingsBtn:hover{
+    transform: scale(1.05);
+}
+
+.settingsBtn img {
+    width: 24px;
+    height: 24px;
+}
+
+.list {
+    max-height: 450px;
+    padding: 12px;
+    overflow-y: auto;
+    background: #e5e5e5;
+    border-radius: 0 0 12px 12px;
+}
+
+.item {
+    position: relative;
+    display: flex;
+    width: 100%;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.item:last-child {
+    margin-bottom: 0;
+}
+
+.itemMain {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    padding: 16px 40px 16px 18px;
+    border: none;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+}
+
+.itemMain:hover {
+    background: #f8f9fa;
+}
+
+.itemMain:focus-visible,
+.itemRemove:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: -2px;
+}
+
+.itemTitleRow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 26px;
+}
+
+.itemTitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: #222;
+}
+
+.itemTitleRow .date {
+    font-size: 11px;
+    color: #9a9a9a;
+    white-space: nowrap;
+}
+
+.unreadDot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #f00;
+}
+
+.itemContent {
+    display: -webkit-box;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #555;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+}
+
+.itemRemove {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #222;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.itemRemove:hover {
+    color: #c42a12;
+}
+
+/* ETC 상세 알림 */
+.detailContainer {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    max-height: 450px;
+    border-radius: 12px;
+}
+
+.detailHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    border-bottom: 1px solid #eee;
+}
+
+.detailHeader h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.backBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.detailBody {
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.detailTitle {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.detailBody .detailDate {
+    display: block;
+    margin-bottom: 20px;
+    color: #9a9a9a;
+    font-size: 12px;
+}
+
+.detailContent {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #444;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.detailLink{
+    display: block;
+    margin-top: 16px;
+    margin-left: auto;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.detailLink:hover {
+    text-decoration: underline;
+}
+
+/* 알림 설정 메뉴 */
+.settingsMenu {
+    position: absolute;
+    top: calc(100% - 4px);
+    right: 12px;
+
+    width: 160px;
+    padding: 4px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+    z-index: 10;
+}
+
+/* 알림음 설정 버튼 */
+.soundToggleBtn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+    font-family: inherit;
+}
+
+/* ON/OFF 텍스트와 토글 묶음 */
+.soundToggleGroup {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+/* ON/OFF 텍스트 */
+.soundToggleText {
+    width: 26px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    text-align: right;
+    color: #999;
+
+    transition: color 0.2s ease;
+}
+
+/* ON 상태 텍스트 */
+.soundTextOn {
+    color: #7965b5;
+}
+
+/* 토글 배경 - OFF */
+.soundSwitch {
+    position: relative;
+    width: 36px;
+    height: 20px;
+    flex-shrink: 0;
+
+    border-radius: 20px;
+    background: #ccc;
+
+    transition: background-color 0.2s ease;
+}
+
+/* 토글 배경 - ON */
+.soundSwitchOn {
+    background: #9f8bc8;
+}
+
+/* 토글 내부 원 */
+.soundSwitchThumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+
+    width: 14px;
+    height: 14px;
+
+    border-radius: 50%;
+    background: #fff;
+
+    transition: transform 0.2s ease;
+}
+
+/* ON 상태에서 오른쪽으로 이동 */
+.soundSwitchOn .soundSwitchThumb {
+    transform: translateX(16px);
+}
+
+.settingsMenuItem {
+    width: 100%;
+    padding: 12px 14px;
+
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+
+    cursor: pointer;
+}
+
+.settingsMenuItem:not(:disabled):hover {
+    background: #f5f1fa;
+    color: #9f8bc8;
+}
+
+.settingsMenuItem:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 알림창 내부 팝업 배경 */
+.dialogBackdrop {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 100;
+}
+
+/* 팝업 본체 */
+.dialog {
+    width: 280px;
+    max-width: calc(100% - 32px);
+    padding: 24px 18px;
+
+    box-sizing: border-box;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+
+    text-align: center;
+}
+
+.dialogTitle {
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #222;
+}
+
+.dialogMessage {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #555;
+}
+
+.dialogActions {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.dialogCancelBtn,
+.dialogConfirmBtn {
+    flex: 1;
+    padding: 10px 0;
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dialogCancelBtn {
+    background: #eee;
+    color: #555;
+}
+
+.dialogConfirmBtn {
+    background: #9f8bc8;
+    color: #fff;
+}
+
+.dialogCancelBtn:hover {
+    background: #ddd;
+}
+
+.dialogConfirmBtn:hover {
+    background: #8d79b8;
+}
+
+.dialogCancelBtn:disabled,
+.dialogConfirmBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

@@ -1,0 +1,101 @@
+.container {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    overflow-y: auto;
+    background-color: #dedede;
+    padding: 16px 16px;
+    box-sizing: border-box;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.roomItem {
+    width: 100%;
+    min-height: 100px;
+    padding: 20px 16px;
+    border-radius: 6px;
+    background-color: #fff;
+    text-align: left;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.roomHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+.roomInfo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+}
+
+.roomIcon {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.roomName {
+    min-width: 0;
+    color: #9f8bc8;
+    font-size: 16px;
+    font-weight: 700;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: pre-line;
+    align-self: flex-start;
+}
+
+.memberCount {
+    margin-left: 5px;
+    flex-shrink: 0;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.joinButton {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    position: absolute;
+    right: 25px;
+    top:50%;
+    transform: translateY(-50%);
+    border: none;
+    border-radius: 6px;
+    background-color: #9f8bc8;
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.joinButton:hover {
+    background-color: #8c76b8;
+}
+
+.description {
+    margin: 18px 0 0 35px;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.5;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    line-clamp: 3;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}

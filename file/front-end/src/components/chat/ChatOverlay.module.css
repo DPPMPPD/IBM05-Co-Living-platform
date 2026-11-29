@@ -1,0 +1,157 @@
+.chat-overlay {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+
+    width: 385px;
+    height: 652px;
+
+    background: #dbdbdb;
+    border-radius: 26px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    z-index: 9999;
+}
+
+.chat-overlay-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.chat-menu-intro {
+    width: 100%;
+    padding: 18px;
+
+    background: #f8f7fc;
+    border: 1px solid #e8e4f2;
+    border-radius: 12px;
+}
+
+.chat-menu-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    width: 100%;
+    padding: 18px;
+
+    background: #f8f7fc;
+    border: 1px solid #e8e4f2;
+    border-radius: 12px;
+
+    text-align: left;
+    cursor: pointer;
+}
+
+.chat-menu-item span {
+    font-size: 13px;
+    color: #666;
+}
+
+.chat-menu-item:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .chat-overlay {
+        right: 12px;
+        bottom: 90px;
+        width: calc(100vw - 24px);
+        height: min(480px, calc(100dvh - 110px));
+    }
+}
+
+.chatRoomWindow {
+    position: fixed;
+    right: 425px;
+    bottom: 30px;
+    width: 385px;
+    height: 652px;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #dedede;
+    border-radius: 26px;
+    overflow: hidden;
+
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+    z-index: 9999;
+}
+
+.memberMenuBackdrop{
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    z-index: 19;
+}
+
+.memberMenuOverlay{
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 220px;
+    height: 45%;
+
+    background-color: #ffffff;
+    z-index: 20;
+
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.bannedAlertBackdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 10003;
+    background-color: rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: inherit;
+}
+
+.bannedAlertDialog {
+    width: 280px;
+    max-width: calc(100% - 32px);
+    padding: 24px;
+    box-sizing: border-box;
+    background-color: #fff;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.bannedAlertDialog h4 {
+    font-size: 18px;
+    margin: 0 0 16px;
+}
+
+.bannedAlertDialog p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 24px;
+    word-break: keep-all;
+}
+
+.bannedAlertDialog button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #dc3545;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.bannedAlertDialog button:hover {
+    background-color: #bb2d3b;
+}

@@ -1,0 +1,25 @@
+.wrap {width:1800px; margin: 50px auto; display:flex; flex-flow:row nowrap; height:auto; gap: 0 20px;}
+
+.sidebar, .content {
+    background:#eee; border-radius:20px; border:1px solid #aaa;
+    padding: 25px;
+}
+
+.sidebar {width:200px; height:736px;}
+
+.sidebar h1 {
+    font-size:32px; font-weight:700; line-height: 1.0;
+    padding-bottom:30px; border-bottom:1px solid #aaa;
+}
+
+.group {}
+.group * {line-height: 1.0; color:#000;}
+.title {margin:20px 0 15px; font-size:18px; font-weight:600;}
+.menu {font-size:16px; font-weight:500; padding:5px; width:100%;}
+.active {background:#dedede; color:#D47575;}
+
+.content {width:100%;}
+
+.content .pageTitle {line-height: 1.0; font-size:24px; font-weight:600; margin-bottom:15px;}
+
+.content .titleDes {line-height:1.0; color:#373737;}
