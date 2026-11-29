@@ -1,238 +1,42 @@
-# 벤치마킹 사이트
-## 01. episode
-신촌, 용산, 강남 등 주요 지역 다수 공유 주거 플랫폼 보유
+# TRUSTAY | Co-Living Platform
 
-### 01-1. 사이트 링크
-https://www.epsd.co.kr/ep262
+MSA 기반 코리빙 통합 관리 플랫폼
 
-### 01-2. 대표사진
-<img width="1600" height="1078" alt="image" src="https://github.com/user-attachments/assets/6b225991-b02a-41e1-a8d2-5d982ff47487" />
+입주자의 주거 계약, 공용시설 예약, 커뮤니티 활동과
+관리자의 시설 및 입주자 관리를 지원하는 통합 서비스입니다.
 
- 
-## 02. Homes
-서울 직장인을 위한 코리빙 및 글로벌 코리빙 플랫폼
+## Project Overview
 
-### 02-1. 사이트 링크
-https://homes.global/ko
+- 개발 기간 : 약 3주
+- 개발 인원 : 6명
+- 아키텍처 : Microservice Architecture (MSA)
+- 담당 영역 : Community Service
 
-### 02-2. 대표사진
-<img width="1540" height="1142" alt="image" src="https://github.com/user-attachments/assets/123949a4-c3dd-4a8c-a0f4-39b2d02402a1" />
+## Tech Stack
 
+| Category | Technologies |
+| :--- | :--- |
+| Frontend | React, Vite, CSS Modules |
+| Backend | Java, Spring Boot, Spring Cloud |
+| Database | PostgreSQL, MongoDB Atlas |
+| Communication | WebSocket, STOMP, Kafka, OpenFeign |
+| Infrastructure | Docker, Kubernetes, OpenShift |
+| Monitoring | Elasticsearch, Kibana |
 
-## 03. heyy
-야놀자 운영 코리빙 하우스
+## My Contribution
 
-### 03-1. 사이트 링크
-https://www.heyy.co.kr/
+- WebSocket/STOMP 기반 실시간 채팅 시스템 구현
+- 채팅방 생성, 참여, 퇴장 및 권한 관리
+- Kafka 기반 계약 이벤트 비동기 처리
+- 실시간 알림 시스템 및 읽음 상태 관리
+- MongoDB 데이터 모델링 및 인덱스 설계
+- 채팅 및 알림 관련 프론트엔드 구현
 
-### 03-2. 대표사진
-<img width="1360" height="1129" alt="image" src="https://github.com/user-attachments/assets/79d54770-7330-46ec-8b44-caa96c44fdf9" />
+## Portfolio
 
+[TRUSTAY 상세 포트폴리오 (PDF)](https://github.com/DPPMPPD/IBM05-Co-Living-platform/blob/main/pdf/1%EC%B0%A8_%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8_%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4.pdf)
 
-## 04. mangrove
-커뮤니티 프로그램 예약(북라운지 등)
+## Note
 
-### 04-1. 사이트 링크
-https://mangrove.city/
-
-### 04-2. 대표사진
-<img width="1542" height="1154" alt="image" src="https://github.com/user-attachments/assets/22fc74bc-8284-4cea-beaf-135e033589c7" />
-
-
-## 05. comfi
-
-### 05-1. 사이트 링크
-https://comfi-stay.com/
-
-### 05-2. 대표사진
-<img width="1544" height="1134" alt="image" src="https://github.com/user-attachments/assets/77e06b92-9f55-477a-aba2-8c99d7a29ff9" />
-
-
-## 06. upflo
-
-### 06-1. 사이트 링크
-https://www.upflo.kr/
-
-### 06-2. 대표사진
-<img width="1547" height="1138" alt="image" src="https://github.com/user-attachments/assets/44f1894d-b589-42a8-bab6-e437f158f30c" />
-
-
-## 07. live-life
-
-### 07-1. 사이트 링크
-https://live-life.kr/
-
-### 07-2. 대표사진
-<img width="1546" height="1088" alt="image" src="https://github.com/user-attachments/assets/e4d4e965-d38d-4b02-b7f2-1a9e6da7048b" />
-
-
-
-# 공유 주거 플랫폼 메뉴 구성
-https://docs.google.com/spreadsheets/d/1oQPQz_WgLRw-guAqvZUj9VXeMEGSwDTbwxuKmClIR3Y/edit?usp=sharing
-
-## 1. 방문자 (대표 페이지)
-
-| 상위 메뉴 | 하위 메뉴 | 세부 메뉴 |
-|---|---|---|
-| 홈 | 입주 문의 | - |
-| 플랫폼 및 브랜드 소개 | - | - |
-| 지점 소개 | 구조 및 기본 정보 | - |
-| 지점 소개 | 공유 공간 | - |
-| 지점 소개 | 찾아오는 길 | - |
-| FAQ | 공통 | - |
-| FAQ | 지점별 FAQ | - |
-| 실제 사용자 후기 | - | - |
-| 투어 신청 | - | - |
-| 회원가입 | - | - |
-| 로그인 | - | - |
-
-## 2. 관리자 페이지
-
-### 2.1 대시보드
-
-| 하위 메뉴 | 세부 메뉴 |
-|---|---|
-| 전체 입주자 및 공실 현황 | - |
-| 신규 투어 신청 및 승인 대기 | - |
-| 미처리 민원 및 긴급 신고 | - |
-| 계약 만료 예정 및 미납 금액 | - |
-| 오늘의 공유 공간 예약 현황 | - |
-
-### 2.2 투어 신청 관리
-
-| 하위 메뉴 | 세부 메뉴 |
-|---|---|
-| 투어 신청 목록 | 승인·변경·취소 |
-| 투어 진행 결과 기록 | - |
-| 투어 신청 이력 및 입주 전환 현황 | - |
-
-### 2.3 민원 관리
-
-| 하위 메뉴 | 세부 메뉴 |
-|---|---|
-| 민원 목록 | 민원 상세 내용 및 첨부파일 |
-| 담당자 배정 | - |
-| 처리 상태 관리 | - |
-| 답변 및 처리 내역 | - |
-| 긴급 민원 및 재접수 관리 | - |
-
-### 2.4 공유 공간 예약 관리
-
-| 하위 메뉴 | 세부 메뉴 |
-|---|---|
-| 예약 현황 캘린더 | 예약 신청 및 승인 |
-| 예약 변경·취소 | - |
-| 공간별 이용 규칙 및 운영 시간 | - |
-
-### 2.5 계약 관리
-
-| 하위 메뉴 | 세부 메뉴 |
-|---|---|
-| 계약 목록 및 상세 정보 | - |
-| 신규 계약 등록 | - |
-| 계약 갱신 및 연장 | - |
-| 만료 예정 관리 | - |
-| 중도 해지 및 퇴실 | - |
-
-### 2.6 금액 관리
-
-| 하위 메뉴 | 세부 메뉴 |
-|---|---|
-| 월세 및 보증금 | - |
-| 관리비 및 공과금 | - |
-| 납부 현황 | - |
-| 미납 및 연체 | - |
-
-### 2.7 입주자 관리
-
-| 하위 메뉴 | 세부 메뉴 |
-|---|---|
-| 목록 및 상세 정보 | 입주·퇴실 처리 |
-| 입주자 계정 상태 관리 | - |
-
-### 2.8 시설·유지보수 관리
-
-| 하위 메뉴 | 세부 메뉴 |
-|---|---|
-| 고장 접수 및 수리 요청 | 진행 상태 관리 |
-| 정기 점검 일정 | - |
-| 안전 점검 및 사고 기록 | - |
-| 수리 비용 및 작업 이력 | - |
-
-### 2.9 공지·문의 관리
-
-| 하위 메뉴 | 세부 메뉴 |
-|---|---|
-| 공지사항 등록 및 수정 | - |
-| 입주자 대상 알림 발송 | - |
-| FAQ 관리 | - |
-
-## 3. 이용자 (입주자 페이지)
-
-### 3.1 홈
-
-| 하위 메뉴 | 세부 메뉴 |
-|---|---|
-| 다가오는 공간 예약 | - |
-| 공지사항 및 주요 안내 | - |
-| 미납 금액 및 계약 만료 알림 | - |
-
-### 3.2 계약 관리
-
-| 하위 메뉴 | 세부 메뉴 |
-|---|---|
-| 계약 기간 | - |
-| 계약서 조회 및 다운로드 | - |
-| 계약 갱신 신청 | - |
-| 퇴실·중도 해지 신청 | 퇴실 절차 안내 |
-
-### 3.3 공유 공간 예약
-
-| 하위 메뉴 | 세부 메뉴 |
-|---|---|
-| 공유 공간 목록 | 상세 정보 |
-| 예약 가능 시간 조회 | - |
-| 예약 신청 | - |
-| 나의 예약 내역 | 예약 변경 및 취소 |
-
-### 3.4 결제 내역
-
-| 하위 메뉴 | 세부 메뉴 |
-|---|---|
-| 관리비 및 추가 비용 확인 | - |
-| 납부 예정 금액 | - |
-| 결제하기 | - |
-| 결제 내역 및 영수증 | - |
-
-### 3.5 민원
-
-| 하위 메뉴 | 세부 메뉴 |
-|---|---|
-| 민원 접수 | 시설 고장 신고 |
-| 민원 처리 상태 확인 | 관리자 답변 조회 |
-| 과거 접수 내역 | - |
-
-### 3.6 공지사항
-
-| 하위 메뉴 | 세부 메뉴 |
-|---|---|
-| 공지사항 | 규칙 및 이용 안내 |
-
-### 3.7 입주자 게시판
-
-| 하위 메뉴 | 세부 메뉴 |
-|---|---|
-| 게시글 조회 및 작성 | - |
-
-### 3.8 마이페이지
-
-| 하위 메뉴 | 세부 메뉴 |
-|---|---|
-| 회원 정보 조회 및 수정 | 비밀번호 변경 |
-| 회원 탈퇴 | - |
-| 입주 정보 | - |
-| 나의 신청·예약 내역 | - |
-| 알림 설정 | - |
-
-
-
+본 프로젝트는 6인 팀 프로젝트로 진행되었으며,
+개인 기여 범위는 Community Service를 중심으로 합니다.
